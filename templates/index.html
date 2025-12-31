@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>بالن پاک‌کن هوشمند</title>
+    <style>
+        body { font-family: sans-serif; background: #222; color: #fff; text-align: center; }
+        .container { max-width: 900px; margin: auto; padding: 20px; }
+        .upload-box { border: 2px dashed #555; padding: 30px; border-radius: 10px; margin-bottom: 20px; }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+        img { width: 100%; border-radius: 5px; border: 2px solid #444; }
+        .btn { background: #007bff; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 5px; font-weight: bold; }
+        .btn-zip { background: #e67e22; text-decoration: none; display: inline-block; margin: 20px 0; padding: 12px 25px; border-radius: 5px; color: white; }
+        a.download-item { color: #00ffcc; text-decoration: none; font-size: 12px; display: block; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>حذف محتویات بالن (Local Mode)</h1>
+        
+        <div class="upload-box">
+            <form method="post" enctype="multipart/form-data">
+                <input type="file" name="files" multiple>
+                <button type="submit" class="btn">شروع پردازش تصاویر</button>
+            </form>
+        </div>
+
+        {% if results %}
+            <a href="/download_all" class="btn-zip">📦 دانلود تمام تصاویر بصورت ZIP</a>
+
+            <div class="gallery">
+                {% for img in results %}
+                    <div>
+                        <img src="{{ url_for('static', filename='uploads/' + img) }}">
+                        <a href="{{ url_for('static', filename='uploads/' + img) }}" download class="download-item">📥 دانلود این خروجی</a>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
