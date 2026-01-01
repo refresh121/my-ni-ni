@@ -1,0 +1,6 @@
+flask
+werkzeug
+opencv-python-headless
+ultralytics
+numpy
+gunicorn
