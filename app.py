@@ -19,7 +19,7 @@ if not os.path.exists(MODEL_PATH):
     print("Downloading model...")
     urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
 
-BASE_DIR = os.path.dirname(os.path.abspath(file))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 UPLOAD_FOLDER = os.path.join(BASE_DIR, 'static', 'uploads')
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
@@ -90,4 +90,5 @@ def download_all():
 
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5000))
+
     app.run(host='0.0.0.0', port=port)
